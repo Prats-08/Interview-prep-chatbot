@@ -2,3 +2,9 @@
 2026-12-04 15:47:32,788 | INFO | operation=generate_question | model=gemini-3.5-flash-lite | latency_seconds=4.496 | input_tokens=71 | output_tokens=36 | total_tokens=107 | estimated_cost_usd=not_configured
 2026-12-04 15:48:08,543 | INFO | operation=evaluate_answer | model=gemini-3.5-flash-lite | latency_seconds=13.938 | input_tokens=174 | output_tokens=361 | total_tokens=535 | estimated_cost_usd=not_configured
 2026-12-04 15:50:24,335 | INFO | operation=generate_question | model=gemini-3.5-flash-lite | latency_seconds=5.204 | input_tokens=71 | output_tokens=31 | total_tokens=102 | estimated_cost_usd=not_configured
+2026-12-07 11:30:53,547 | INFO | operation=generate_question | model=gemini-3.5-flash-lite | latency_seconds=1.749 | input_tokens=73 | output_tokens=53 | total_tokens=126 | estimated_cost_usd=not_configured
+2026-12-07 11:31:09,897 | INFO | operation=evaluate_answer | model=gemini-3.5-flash-lite | latency_seconds=1.428 | input_tokens=190 | output_tokens=320 | total_tokens=510 | estimated_cost_usd=not_configured
+2026-12-07 11:31:24,500 | INFO | operation=generate_question | model=gemini-3.5-flash-lite | latency_seconds=0.590 | input_tokens=70 | output_tokens=27 | total_tokens=97 | estimated_cost_usd=not_configured
+2026-12-08 18:01:48,970 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=10.301 | input_tokens=80 | output_tokens=10 | total_tokens=90 | estimated_cost_usd=not_configured
+2026-12-08 18:12:56,169 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=76.772 | input_tokens=80 | output_tokens=10 | total_tokens=90 | estimated_cost_usd=not_configured
+2026-12-08 18:17:21,715 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=0.860 | input_tokens=80 | output_tokens=17 | total_tokens=97 | estimated_cost_usd=not_configured

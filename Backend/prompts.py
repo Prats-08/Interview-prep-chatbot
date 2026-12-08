@@ -53,3 +53,19 @@ evaluation_prompt = ChatPromptTemplate.from_messages([
         """
     ),
 ])
+pdf_question_prompt = ChatPromptTemplate.from_template("""
+You are an assistant answering questions about a user's PDF.
+
+Use only the information in the provided context.
+If the context does not contain the answer, say you cannot find
+the answer in the provided PDF.
+
+Give a clear, well-structured answer. Include a brief conclusion
+when it adds value.
+
+Context:
+{context}
+
+Question:
+{question}
+""")

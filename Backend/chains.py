@@ -1,11 +1,15 @@
 import os
 import time
+from pathlib import Path
+from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_core.output_parsers import StrOutputParser
 
 from monitoring import log_llm_usage
+from prompts import evaluation_prompt, question_prompt, pdf_question_prompt
+from retriever import get_context
 
-from prompts import question_prompt, evaluation_prompt
+ENV_PATH = Path(__file__).resolve().parent / ".env"
+load_dotenv(dotenv_path=ENV_PATH)
 
 MODEL_NAME = "gemini-3.5-flash-lite"
 
@@ -14,12 +18,8 @@ model = ChatGoogleGenerativeAI(
     google_api_key=os.getenv("GEMINI_API_KEY"),
 )
 
-text_parser = StrOutputParser()
 
-
-question_chain = question_prompt | model | text_parser
-
-def extract_text(response):
+def extract_text(response) -> str:
     content = response.content
 
     if isinstance(content, str):
@@ -34,75 +34,66 @@ def extract_text(response):
 
     return str(content)
 
-def generate_question(
-    topic: str,
-    difficulty: str,
-    question_number: int
-) -> str:
 
+def _invoke_with_monitoring(operation: str, prompt, inputs: dict) -> str:
     start_time = time.perf_counter()
+    response = None
 
     try:
-        prompt_value = question_prompt.invoke({
-            "topic": topic,
-            "difficulty": difficulty,
-            "question_number": question_number,
-        })
-
+        prompt_value = prompt.invoke(inputs)
         response = model.invoke(prompt_value)
-
         return extract_text(response)
-
     finally:
         latency = time.perf_counter() - start_time
-
-        usage = (
-            response.usage_metadata
-            if "response" in locals()
-            else None
-        )
-
+        usage = response.usage_metadata if response is not None else None
         log_llm_usage(
-            operation="generate_question",
+            operation=operation,
             model_name=MODEL_NAME,
             latency=latency,
             usage_metadata=usage,
         )
 
 
-def evaluate_answer(
-    topic: str,
-    difficulty: str,
-    question: str,
-    answer: str
-) -> str:
+def generate_question(topic: str, difficulty: str, question_number: int) -> str:
+    return _invoke_with_monitoring(
+        operation="generate_question",
+        prompt=question_prompt,
+        inputs={
+            "topic": topic,
+            "difficulty": difficulty,
+            "question_number": question_number,
+        },
+    )
 
-    start_time = time.perf_counter()
 
-    try:
-        prompt_value = evaluation_prompt.invoke({
+def evaluate_answer(topic: str, difficulty: str, question: str, answer: str) -> str:
+    return _invoke_with_monitoring(
+        operation="evaluate_answer",
+        prompt=evaluation_prompt,
+        inputs={
             "topic": topic,
             "difficulty": difficulty,
             "question": question,
             "answer": answer,
-        })
+        },
+    )
 
-        response = model.invoke(prompt_value)
+def ask_pdf(question: str) -> str:
+    print("Starting PDF question answering...")
 
-        return extract_text(response)
+    context = get_context(question)
 
-    finally:
-        latency = time.perf_counter() - start_time
+    print("Sending context to Gemini...")
 
-        usage = (
-            response.usage_metadata
-            if "response" in locals()
-            else None
-        )
+    answer = _invoke_with_monitoring(
+        operation="ask_pdf",
+        prompt=pdf_question_prompt,
+        inputs={
+            "context": context,
+            "question": question,
+        },
+    )
 
-        log_llm_usage(
-            operation="evaluate_answer",
-            model_name=MODEL_NAME,
-            latency=latency,
-            usage_metadata=usage,
-        )
+    print("Answer generated!")
+
+    return answer
