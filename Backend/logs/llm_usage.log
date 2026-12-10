@@ -8,3 +8,12 @@
 2026-12-08 18:01:48,970 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=10.301 | input_tokens=80 | output_tokens=10 | total_tokens=90 | estimated_cost_usd=not_configured
 2026-12-08 18:12:56,169 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=76.772 | input_tokens=80 | output_tokens=10 | total_tokens=90 | estimated_cost_usd=not_configured
 2026-12-08 18:17:21,715 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=0.860 | input_tokens=80 | output_tokens=17 | total_tokens=97 | estimated_cost_usd=not_configured
+2026-12-08 18:21:37,971 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=5.671 | input_tokens=670 | output_tokens=292 | total_tokens=962 | estimated_cost_usd=not_configured
+2026-12-08 18:29:13,925 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=1.019 | input_tokens=825 | output_tokens=22 | total_tokens=847 | estimated_cost_usd=not_configured
+2026-12-08 18:29:32,708 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=5.944 | input_tokens=670 | output_tokens=20 | total_tokens=690 | estimated_cost_usd=not_configured
+2026-12-08 18:32:19,203 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=110.811 | input_tokens=752 | output_tokens=248 | total_tokens=1000 | estimated_cost_usd=not_configured
+2026-12-08 18:33:17,265 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=29.538 | input_tokens=811 | output_tokens=10 | total_tokens=821 | estimated_cost_usd=not_configured
+2026-12-09 19:38:51,762 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=4.286 | input_tokens=811 | output_tokens=155 | total_tokens=966 | estimated_cost_usd=not_configured
+2026-12-09 19:39:05,585 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=1.218 | input_tokens=849 | output_tokens=115 | total_tokens=964 | estimated_cost_usd=not_configured
+2026-12-09 19:39:38,446 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=2.340 | input_tokens=1330 | output_tokens=149 | total_tokens=1479 | estimated_cost_usd=not_configured
+2026-12-09 19:39:48,012 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=2.444 | input_tokens=1174 | output_tokens=164 | total_tokens=1338 | estimated_cost_usd=not_configured

@@ -78,10 +78,10 @@ def evaluate_answer(topic: str, difficulty: str, question: str, answer: str) -> 
         },
     )
 
-def ask_pdf(question: str) -> str:
+def ask_pdf(question: str, history : list[dict[str,str]]) -> str:
     print("Starting PDF question answering...")
 
-    context = get_context(question)
+    context = get_context(question, history)
 
     print("Sending context to Gemini...")
 
@@ -91,6 +91,7 @@ def ask_pdf(question: str) -> str:
         inputs={
             "context": context,
             "question": question,
+            "history": history
         },
     )
 

@@ -20,6 +20,7 @@ class EvaluationRequest(BaseModel):
 
 class AskPDFRequest(BaseModel):
     question: str
+    history : list[dict[str,str]] = []
 
 
 @app.post("/generate_question/")
@@ -42,4 +43,4 @@ def evaluate_answer_endpoint(request: EvaluationRequest):
 
 @app.post("/ask_pdf/")
 def ask_pdf_endpoint(request: AskPDFRequest):
-    return ask_pdf(request.question)
+    return ask_pdf(request.question, request.history)

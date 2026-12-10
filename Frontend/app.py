@@ -324,7 +324,8 @@ elif mode == "Ask Questions from PDF":
                 response = requests.post(
                     f"{API_URL}/ask_pdf/",
                     json={
-                        "question": question
+                        "question": question,
+                        "history": st.session_state.pdf_messages
                     },
                     timeout=120
                 )

@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def get_context(question: str) -> str:
+def get_context(question: str, history: list[dict[str, str]]) -> str:
     print("1. Initializing embeddings...")
 
     embeddings = GoogleGenerativeAIEmbeddings(

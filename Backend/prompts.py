@@ -62,6 +62,9 @@ the answer in the provided PDF.
 
 Give a clear, well-structured answer. Include a brief conclusion
 when it adds value.
+                                                       
+History:
+{history}
 
 Context:
 {context}
