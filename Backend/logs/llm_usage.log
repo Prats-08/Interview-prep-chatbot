@@ -17,3 +17,4 @@
 2026-12-09 19:39:05,585 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=1.218 | input_tokens=849 | output_tokens=115 | total_tokens=964 | estimated_cost_usd=not_configured
 2026-12-09 19:39:38,446 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=2.340 | input_tokens=1330 | output_tokens=149 | total_tokens=1479 | estimated_cost_usd=not_configured
 2026-12-09 19:39:48,012 | INFO | operation=ask_pdf | model=gemini-3.5-flash-lite | latency_seconds=2.444 | input_tokens=1174 | output_tokens=164 | total_tokens=1338 | estimated_cost_usd=not_configured
+2026-12-10 12:53:21,341 | INFO | operation=generate_question | model=gemini-3.5-flash-lite | latency_seconds=1.108 | input_tokens=71 | output_tokens=30 | total_tokens=101 | estimated_cost_usd=not_configured
